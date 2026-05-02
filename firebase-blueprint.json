@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and role information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "pastor", "member"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Devotional": {
+      "title": "Devotional",
+      "description": "Daily devotional content.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "verse": { "type": "string" },
+        "reference": { "type": "string" },
+        "reflection": { "type": "string" },
+        "prayer": { "type": "string" },
+        "authorUid": { "type": "string" }
+      },
+      "required": ["date", "verse", "reference", "reflection", "prayer"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Church event information.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "desc": { "type": "string" },
+        "status": { "type": "string", "enum": ["Upcoming", "Past"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "desc", "status"]
+    },
+    "MemberRegistration": {
+      "title": "Member Registration",
+      "description": "New member sign-up information.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "prayerRequest": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "phone"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/devotionals/{date}": {
+      "schema": "Devotional",
+      "description": "Daily devotionals indexed by date string."
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Church events."
+    },
+    "/registrations/{regId}": {
+      "schema": "MemberRegistration",
+      "description": "New member registrations."
+    }
+  }
+}
